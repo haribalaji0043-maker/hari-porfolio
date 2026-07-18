@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Balaji S — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B12;
+    --bg-elev:#14141F;
+    --bg-elev2:#1B1B29;
+    --accent:#7C5CFF;
+    --accent-soft:#A78BFA;
+    --accent-glow:rgba(124,92,255,0.35);
+    --text:#F2F1F7;
+    --text-dim:#9B9AA8;
+    --border:#26263A;
+    --green:#4ADE80;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+  .display{font-family:'Space Grotesk', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* subtle background glow */
+  body::before{
+    content:"";
+    position:fixed; top:-200px; left:50%; transform:translateX(-50%);
+    width:900px; height:600px;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    filter:blur(60px);
+    pointer-events:none; z-index:0;
+  }
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(11,11,18,0.8);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; display:flex; align-items:center; gap:8px;}
+  .brand .mark{
+    width:28px; height:28px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), #4C2FCB);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:white;
+  }
+  nav.links{display:flex; gap:28px; font-size:14px; color:var(--text-dim);}
+  nav.links a{transition:color .15s;}
+  nav.links a:hover{color:var(--text);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:110px 0 90px;
+    text-align:center;
+  }
+  .status{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--text-dim);
+    border:1px solid var(--border); border-radius:20px;
+    padding:6px 14px; margin-bottom:28px;
+  }
+  .status .dot{width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.4;}}
+  @media (prefers-reduced-motion: reduce){ .status .dot{animation:none;} }
+
+  .hero h1{
+    font-size:56px; margin:0 0 18px; letter-spacing:-0.02em; font-weight:700;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(135deg, var(--accent-soft), var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{
+    color:var(--text-dim); font-size:17px; max-width:520px; margin:0 auto 32px;
+  }
+  .hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    padding:12px 24px; border-radius:8px; font-size:14.5px; font-weight:500;
+    display:inline-flex; align-items:center; gap:8px; transition:all .15s;
+  }
+  .btn-primary{background:var(--accent); color:white;}
+  .btn-primary:hover{background:#6A48F0; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent-soft); background:var(--bg-elev);}
+
+  /* ---------- section shell ---------- */
+  .section{position:relative; z-index:1; padding:80px 0; border-top:1px solid var(--border);}
+  .eyebrow{
+    font-size:13px; color:var(--accent-soft); text-transform:uppercase; letter-spacing:.1em;
+    margin-bottom:10px; font-weight:600;
+  }
+  .section h2{font-size:32px; margin:0 0 40px; letter-spacing:-0.01em;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:340px 1fr; gap:56px; align-items:center;}
+  .code-card{
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden;
+  }
+  .code-card .tabbar{
+    display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid var(--border);
+  }
+  .code-card .tabbar span{width:10px; height:10px; border-radius:50%; background:#3A3A4C;}
+  .code-card pre{
+    margin:0; padding:20px; font-size:13px; color:var(--text-dim); overflow-x:auto;
+  }
+  .code-card .k{color:var(--accent-soft);}
+  .code-card .s{color:var(--green);}
+  .code-card .foot{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 20px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-dim);
+  }
+  .code-card .foot .dot{width:7px; height:7px; border-radius:50%; background:var(--green);}
+
+  .about-text p{color:var(--text-dim); font-size:15.5px; margin:0 0 16px;}
+  .about-text p:last-child{margin:0;}
+  .skills-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .skill-pill{
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:7px;
+    padding:8px 14px; color:var(--text);
+  }
+  .skill-pill.learning{border-color:var(--accent-soft); color:var(--accent-soft);}
+  .skill-pill.learning em{font-style:normal; color:var(--text-dim); font-size:11px; margin-left:6px;}
+
+  /* ---------- projects ---------- */
+  .projects-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:22px;}
+  .project-card{
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:12px;
+    padding:26px; transition:border-color .2s, transform .2s;
+  }
+  .project-card:hover{border-color:var(--accent-soft); transform:translateY(-2px);}
+  .project-card .icon{
+    width:38px; height:38px; border-radius:9px; background:var(--bg-elev2);
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:17px;
+  }
+  .project-card h3{font-size:17px; margin:0 0 8px;}
+  .project-card p{color:var(--text-dim); font-size:14px; margin:0 0 16px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .tags span{
+    font-size:11.5px; padding:4px 10px; border-radius:5px;
+    background:var(--bg-elev2); color:var(--text-dim); font-family:'JetBrains Mono',monospace;
+  }
+  .project-card .links{display:flex; gap:16px; font-size:13.5px;}
+  .project-card .links a{color:var(--accent-soft); border-bottom:1px solid transparent;}
+  .project-card .links a:hover{border-color:var(--accent-soft);}
+  .project-card.soon{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--text-dim); border-style:dashed;
+  }
+  .project-card.soon .icon{background:transparent; font-size:26px;}
+
+  /* ---------- achievements ---------- */
+  .cert-card{
+    display:flex; align-items:center; gap:18px;
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:12px;
+    padding:22px 26px;
+  }
+  .cert-card .icon{
+    width:44px; height:44px; border-radius:10px;
+    background:linear-gradient(135deg, var(--accent), #4C2FCB);
+    display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+  }
+  .cert-card h3{margin:0 0 4px; font-size:16px;}
+  .cert-card p{margin:0; color:var(--text-dim); font-size:13.5px;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .contact-grid h2{margin-bottom:14px;}
+  .contact-grid > div:first-child p{color:var(--text-dim); font-size:15px; margin-bottom:28px; max-width:380px;}
+  .contact-item{
+    display:flex; align-items:center; gap:14px;
+    background:var(--bg-elev); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:12px; transition:border-color .15s;
+  }
+  .contact-item:hover{border-color:var(--accent-soft);}
+  .contact-item .icon{
+    width:34px; height:34px; border-radius:8px; background:var(--bg-elev2);
+    display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;
+  }
+  .contact-item .label{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim);}
+  .contact-item .value{font-size:14px; font-weight:500;}
+
+  .form-card{background:var(--bg-elev); border:1px solid var(--border); border-radius:12px; padding:28px;}
+  .form-card h3{margin:0 0 20px; font-size:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; color:var(--text-dim); margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%; background:var(--bg-elev2); border:1px solid var(--border); border-radius:7px;
+    padding:11px 13px; color:var(--text); font-family:'Inter',sans-serif; font-size:14px;
+  }
+  .field textarea{resize:vertical; min-height:90px;}
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--accent-soft);}
+  .form-card .btn-primary{width:100%; justify-content:center; border:none; cursor:pointer;}
+
+  footer{
+    position:relative; z-index:1;
+    text-align:center; padding:36px 0; color:var(--text-dim); font-size:13px;
+    border-top:1px solid var(--border);
+  }
+
+  @media (max-width:760px){
+    nav.links{display:none;}
+    .hero h1{font-size:36px;}
+    .about-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+
+  a:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent-soft); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="mark">HB</span>Hari Balaji</div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="status"><span class="dot"></span>Open to internships & collabs</div>
+    <h1 class="display">Building with <span class="accent">Data,<br>AI &amp; Code</span></h1>
+    <p>2nd year AI &amp; Data Science student, learning by building — models, dashboards, and web projects along the way.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View Projects →</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2 class="display">Who I am</h2>
+    <div class="about-grid">
+      <div class="code-card mono">
+        <div class="tabbar"><span></span><span></span><span></span></div>
+        <pre><span class="k">const</span> student = {
+  name: <span class="s">"Hari Balaji S"</span>,
+  year: <span class="s">"2nd Year"</span>,
+  course: <span class="s">"AI & Data Science"</span>,
+  focus: <span class="s">"ML, Python, Web Dev"</span>,
+}</pre>
+        <div class="foot"><span class="dot"></span>Currently learning</div>
+      </div>
+      <div class="about-text">
+        <p>I'm a second-year AI & Data Science student who enjoys turning raw data and half-formed ideas into things that actually work — models, small apps, and the occasional side project that starts as a weekend experiment.</p>
+        <p>Right now I'm sharpening my Python and data science fundamentals, and slowly building a portfolio of projects that reflect what I'm learning as I go.</p>
+        <div class="skills-row">
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill learning">Java <em>learning</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Work</div>
+    <h2 class="display">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="icon">📊</div>
+        <h3>Student Performance Predictor</h3>
+        <p>A machine learning model that predicts student exam outcomes from study habits and attendance data, built to practice the full ML pipeline end to end.</p>
+        <div class="tags mono"><span>Python</span><span>Pandas</span><span>scikit-learn</span></div>
+        <div class="links"><a href="#">GitHub</a><a href="#">Details</a></div>
+      </div>
+      <div class="project-card">
+        <div class="icon">💬</div>
+        <h3>Sentiment Analysis Dashboard</h3>
+        <p>A small dashboard that classifies text sentiment in real time and visualizes trends — my first project combining NLP with a simple front end.</p>
+        <div class="tags mono"><span>Python</span><span>NLP</span><span>Streamlit</span></div>
+        <div class="links"><a href="#">GitHub</a><a href="#">Details</a></div>
+      </div>
+      <div class="project-card">
+        <div class="icon">🌐</div>
+        <h3>This Portfolio</h3>
+        <p>The site you're on right now — designed and built from scratch to showcase projects and achievements as I add to them.</p>
+        <div class="tags mono"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <div class="links"><a href="#">GitHub</a></div>
+      </div>
+      <div class="project-card soon">
+        <div class="icon">🚀</div>
+        <h3>More on the way</h3>
+        <p>Working on new projects — check back soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="achievements">
+  <div class="wrap">
+    <div class="eyebrow">Recognition</div>
+    <h2 class="display">Achievements</h2>
+    <div class="cert-card">
+      <div class="icon">🏅</div>
+      <div>
+        <h3>NPTEL Certification — Python for Data Science</h3>
+        <p>Completed the NPTEL certification course covering Python fundamentals for data science.</p>
+      </div>
+    </div>
+    <div class="cert-card" style="margin-top:14px;">
+      <div class="icon">🧠</div>
+      <div>
+        <h3>Talent Acquisition Quiz — Grade A++</h3>
+        <p>Quiz certificate from HR Calcy (sponsored by CodersBrain) on sourcing strategies and hiring best practices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2 class="display">Let's connect</h2>
+        <p>Have a question, an idea, or just want to talk tech? Reach out — I'll get back to you.</p>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div><div class="label">Email</div><div class="value">haribalaji0043@gmail.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">in</div>
+          <div><div class="label">LinkedIn</div><div class="value">linkedin.com/in/hari-balaji-080615408</div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Send a message</h3>
+        <div class="field"><label>Your name</label><input type="text" placeholder="John Doe"></div>
+        <div class="field"><label>Email address</label><input type="email" placeholder="john@example.com"></div>
+        <div class="field"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+        <button class="btn btn-primary">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Hari Balaji S. Built with care.</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
